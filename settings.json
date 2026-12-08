@@ -1,0 +1,23 @@
+{
+  "_help": "Defaults for npm run convert and npm run verify. Do not put your own ledger names, test entries or folders here: copy only the keys you want to change into settings.local.json (git-ignored), which overrides this file. Objects are merged key by key; lists are replaced.",
+  "dataFolder": "data-raw",
+  "files": {
+    "bills": "Bills.xlsx",
+    "dayBook": "DayBook.xlsx",
+    "groupSummary": "GrpSum.xlsx",
+    "salesRegister": "sales-register.xlsx"
+  },
+  "voucherTypes": {
+    "sales": ["Sales"],
+    "receipts": ["Receipt"]
+  },
+  "testEntries": {
+    "billRefs": [],
+    "vouchers": []
+  },
+  "foreignCurrencyAccounts": [],
+  "tally": {
+    "host": "localhost",
+    "port": 9000
+  }
+}

@@ -1,0 +1,15 @@
+# PRIVATE books and anything made from them - never commit
+data-raw/
+public/data/
+reports/
+
+# Parked verify / cross-check scripts, Tally key and reports (private figures)
+_parked/
+
+# Local settings (may name your own ledgers, test entries or folders)
+settings.local.json
+
+# Node / Vite
+node_modules/
+dist/
+*.local
