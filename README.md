@@ -82,9 +82,8 @@ npm test
 
 ## 2. The dashboard, section by section
 
-Here's a short video demo:
+Video demo of the dashbaord: refer the docs folder!
 
-<!-- Add the video here -->
 
 From top to bottom:
 
