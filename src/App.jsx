@@ -12,6 +12,7 @@ import CallToday from './components/CallToday.jsx';
 import { useNotes } from './hooks/useNotes.js';
 import { companyIdFromName } from './lib/company.js';
 import { legacyNotesToOffer, moveLegacyNotes } from './lib/notes.js';
+import SummaryExport from './components/SummaryExport.jsx';
 
 export const DATA_URL = '/data/books.json';
 
@@ -100,7 +101,9 @@ export default function App() {
 
       {company && (
         // key={companyId}: a fresh import preview per company, never carried across
-        <NotesTransfer key={companyId} companyId={company.id} companyName={company.name} notes={notes.notes} onImported={notes.reload} />
+        <NotesTransfer key={companyId} companyId={company.id} companyName={company.name} notes={notes.notes} onImported={notes.reload}>
+          {showBooks && <SummaryExport books={books} company={company} />}
+        </NotesTransfer>
       )}
 
       {legacyCount > 0 && (

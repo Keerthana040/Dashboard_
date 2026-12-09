@@ -1,13 +1,13 @@
 // src/components/StaleBanner.jsx
 // Tells the user how old the figures are: today's date versus the last
 // date in the books (asOfDate). Older than 1 day = clear warning.
-import { daysBetween, todayISO } from '../lib/calc.js';
+import { daysBetween, isStale, todayISO } from '../lib/calc.js';
 import { formatDate } from '../lib/format.js';
 
 export default function StaleBanner({ asOfDate, readAt }) {
   const today = todayISO();
   const age = daysBetween(asOfDate, today);
-  const isOld = age > 1;
+  const isOld = isStale(asOfDate, today);
 
   return (
     <div className={`banner ${isOld ? 'warn' : 'ok'}`} role={isOld ? 'alert' : 'status'}>

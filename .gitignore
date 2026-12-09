@@ -13,3 +13,6 @@ settings.local.json
 node_modules/
 dist/
 *.local
+
+# Excel files (exports, reports, notes, summaries) hold private figures: never commit
+*.xlsx

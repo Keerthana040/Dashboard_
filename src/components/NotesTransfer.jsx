@@ -16,7 +16,8 @@ const loadXlsx = () => import('../lib/notes-xlsx.js');
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const short = (s) => (s.length > 60 ? `${s.slice(0, 59)}…` : s);
 
-export default function NotesTransfer({ companyId, companyName, notes, onImported }) {
+// children: extra buttons shown in the same row (App puts "Export summary" there).
+export default function NotesTransfer({ companyId, companyName, notes, onImported, children }) {
   const fileInput = useRef(null);
   const [message, setMessage] = useState(null); // { kind: 'ok' | 'warn', text }
   const [pending, setPending] = useState(null); // { fileName, parsed, plan }
@@ -76,6 +77,7 @@ export default function NotesTransfer({ companyId, companyName, notes, onImporte
       <button onClick={exportNotes}>Export notes</button>
       <button onClick={() => fileInput.current.click()}>Import notes</button>
       <input ref={fileInput} type="file" accept=".xlsx" hidden onChange={fileChosen} />
+      {children}
 
       {message && (
         <div className={`banner ${message.kind}`} role={message.kind === 'warn' ? 'alert' : 'status'}>

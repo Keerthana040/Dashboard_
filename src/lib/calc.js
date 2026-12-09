@@ -78,6 +78,13 @@ export function todayISO(now = new Date()) {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
+// Are the books too old to trust? More than 1 day behind today. The age banner
+// on screen and the Excel summary both use this, so they always agree.
+export const STALE_AFTER_DAYS = 1;
+export function isStale(asOfDate, today = todayISO()) {
+  return daysBetween(asOfDate, today) > STALE_AFTER_DAYS;
+}
+
 // ---------- The figures each screen section shows ----------
 // The components call these, and so does scripts/crosscheck.js, so the
 // cross-check tests the exact numbers on screen.

@@ -93,6 +93,8 @@ The title **NELA** and the **Company** menu. The first choice is the company fro
 ### 2. Export notes / Import notes buttons
 See [Notes](#3-notes).
 
+Next to them is **Export summary**. It downloads `Summary-<company-id>-<as-of-date>.xlsx` (one sheet, "Summary") with the headline figures: sales, collected, cash, bank, just crossed into overdue, the three overdue groups and the "Call today" parties. The figures come from the same functions as the cards, so the sheet always matches the screen. Amounts are real numbers in Indian format. If the books are more than 1 day old, the first row says `Figures are old, books updated till <date>`. The browser saves the file in its Downloads folder, never inside the project, and `*.xlsx` is git-ignored. The file holds your figures: treat it like the books.
+
 ### 3. Age banner
 
 ### 4. Morning picture
